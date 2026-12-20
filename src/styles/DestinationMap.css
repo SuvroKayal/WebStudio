@@ -1,0 +1,317 @@
+/* Interactive Destination Map Styles (Theme-aware via --hw-* tokens) */
+
+.dmap-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dmap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dmap-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hw-accent);
+}
+
+.dmap-filters {
+  display: flex;
+  gap: 6px;
+}
+
+.dmap-filters button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hw-line);
+  background: var(--hw-surface);
+  color: var(--hw-ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dmap-filters button.is-active {
+  background: var(--hw-accent);
+  color: var(--hw-accent-ink);
+  border-color: var(--hw-accent);
+}
+
+.dmap-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dmap-canvas {
+  position: relative;
+  min-height: 390px;
+  border-radius: var(--hw-radius);
+  border: 1px solid var(--hw-line);
+  overflow: hidden;
+  color: var(--hw-accent);
+  background:
+    radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--hw-accent) 16%, transparent) 0%, transparent 56%),
+    var(--hw-surface);
+}
+
+.dmap-terrain-coastal {
+  background:
+    radial-gradient(circle at 18% 82%, rgba(15, 126, 142, 0.28) 0%, transparent 50%),
+    radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--hw-accent) 14%, transparent) 0%, transparent 55%),
+    var(--hw-surface);
+}
+
+.dmap-terrain-forest {
+  background:
+    radial-gradient(circle at 75% 25%, rgba(78, 115, 70, 0.25) 0%, transparent 52%),
+    radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--hw-accent) 14%, transparent) 0%, transparent 55%),
+    var(--hw-surface);
+}
+
+.dmap-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Pins */
+.dmap-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dmap-pin-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--hw-bg);
+  color: var(--hw-accent);
+  border: 2px solid var(--hw-accent);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s, background 0.18s, color 0.18s;
+}
+
+.dmap-pin.is-hq .dmap-pin-dot {
+  width: 38px;
+  height: 38px;
+  background: var(--hw-accent);
+  color: var(--hw-accent-ink);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--hw-accent) 22%, transparent), 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.dmap-pin:hover .dmap-pin-dot,
+.dmap-pin.is-active .dmap-pin-dot {
+  transform: scale(1.14);
+  background: var(--hw-accent);
+  color: var(--hw-accent-ink);
+}
+
+.dmap-pin-label {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hw-bg) 92%, transparent);
+  color: var(--hw-ink);
+  border: 1px solid var(--hw-line);
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.dmap-compass {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--hw-bg) 88%, transparent);
+  border: 1px solid var(--hw-line);
+  color: var(--hw-ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dmap-legend {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--hw-bg) 90%, transparent);
+  border: 1px solid var(--hw-line);
+  color: var(--hw-muted);
+  font-size: 10px;
+  backdrop-filter: blur(6px);
+}
+
+/* Info Panel */
+.dmap-panel {
+  border-radius: var(--hw-radius);
+  border: 1px solid var(--hw-line);
+  background: var(--hw-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dmap-panel-img {
+  position: relative;
+  height: 175px;
+  background: var(--hw-bg);
+}
+
+.dmap-panel-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dmap-panel-cat {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(12, 10, 9, 0.74);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dmap-panel-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--hw-accent);
+  color: var(--hw-accent-ink);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dmap-panel-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.dmap-panel-body h3 {
+  margin: 0;
+  font-family: var(--hw-heading);
+  font-size: 21px;
+  line-height: 1.15;
+}
+
+.dmap-panel-body p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--hw-muted);
+}
+
+.dmap-panel-meta {
+  display: grid;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hw-line);
+  border-bottom: 1px solid var(--hw-line);
+  font-size: 11.5px;
+}
+
+.dmap-panel-meta > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--hw-ink);
+}
+
+.dmap-panel-meta svg {
+  color: var(--hw-accent);
+  flex: none;
+}
+
+.dmap-quick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.dmap-quick-list button {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--hw-line);
+  background: var(--hw-bg);
+  color: var(--hw-muted);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dmap-quick-list button.is-active {
+  background: var(--hw-accent);
+  color: var(--hw-accent-ink);
+  border-color: var(--hw-accent);
+}
+
+@media (max-width: 900px) {
+  .dmap-grid {
+    grid-template-columns: 1fr;
+  }
+  .dmap-canvas {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dmap-pin-label {
+    font-size: 8px;
+    padding: 2px 5px;
+  }
+  .dmap-pin-dot {
+    width: 24px;
+    height: 24px;
+  }
+}

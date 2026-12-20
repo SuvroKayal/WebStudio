@@ -1,0 +1,61 @@
+/* WebStudio Bakery Website Design Portfolio Page */
+.bk-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 85% 0%, #f1e3d3 0%, transparent 40rem), #faf6f0;
+  color: #2b2019;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.bk-page * { box-sizing: border-box; }
+.bk-page :is(a, button):focus-visible { outline: 2px solid #a65732; outline-offset: 2px; }
+
+.bk-nav {
+  height: 70px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(60, 41, 30, 0.12);
+}
+.bk-back, .bk-footer a { display: inline-flex; align-items: center; gap: 8px; color: #6e594a; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.bk-back:hover, .bk-footer a:hover { color: #2b2019; }
+.bk-mark { display: inline-flex; align-items: center; gap: 9px; color: #2b2019; text-decoration: none; font-weight: 800; font-size: 15px; }
+.bk-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #a65732, #d48c55); background-clip: text; color: transparent; }
+.bk-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #a65732; font-weight: 600; }
+
+.bk-hero {
+  max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(60, 41, 30, 0.1);
+}
+.bk-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #a65732; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.bk-hero h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(46px, 6.2vw, 82px); line-height: 0.98; letter-spacing: -0.035em; margin: 18px 0 16px; }
+.bk-hero h1 em { color: #a65732; font-style: italic; font-weight: 400; }
+.bk-hero-copy p { max-width: 590px; color: #6e594a; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.bk-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #fff; border: 1px solid #e5dad0; box-shadow: 0 10px 26px rgba(60, 41, 30, 0.06); }
+.bk-hero-stats strong { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 28px; line-height: 1; color: #a65732; }
+.bk-hero-stats span { display: block; font-size: 10px; color: #7a6556; margin-top: 4px; }
+.bk-hero-stats i { width: 1px; height: 36px; background: #e5dad0; }
+
+.bk-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.bk-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.bk-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #a65732; }
+.bk-head h2 { margin: 8px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(26px, 3vw, 38px); font-weight: 600; }
+
+.bk-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.bk-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #dfd3c6; background: #fff; color: #644f40; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.bk-filters button:hover { border-color: #a65732; color: #2b2019; }
+.bk-filters button.is-active { background: #2b2019; color: #faf6f0; border-color: #2b2019; }
+
+.bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.bk-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(60, 41, 30, 0.12); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.bk-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #7c6758; }
+
+@media (max-width: 1080px) {
+  .bk-grid { grid-template-columns: 1fr; }
+  .bk-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .bk-page { padding: 0 14px; }
+  .bk-note { display: none; }
+  .bk-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .bk-footer { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,61 @@
+/* WebStudio Hotel & Resort Website Portfolio Page */
+.ht-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 82% 0%, #1d2a3d 0%, transparent 40rem), #0b0e14;
+  color: #f4f2ec;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ht-page * { box-sizing: border-box; }
+.ht-page :is(a, button):focus-visible { outline: 2px solid #d6b676; outline-offset: 2px; }
+
+.ht-nav {
+  height: 70px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ht-back, .ht-footer a { display: inline-flex; align-items: center; gap: 8px; color: #c4cbd8; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.ht-back:hover, .ht-footer a:hover { color: #fff; }
+.ht-mark { display: inline-flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; font-weight: 800; font-size: 15px; }
+.ht-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #d6b676, #6ec3e8); background-clip: text; color: transparent; }
+.ht-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #d6b676; font-weight: 600; }
+
+.ht-hero {
+  max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ht-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #d6b676; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.ht-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(46px, 6.2vw, 82px); line-height: 0.98; letter-spacing: -0.035em; margin: 18px 0 16px; }
+.ht-hero h1 em { color: #d6b676; font-style: italic; }
+.ht-hero-copy p { max-width: 600px; color: #b4bccb; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.ht-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); }
+.ht-hero-stats strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 28px; line-height: 1; color: #e4c686; }
+.ht-hero-stats span { display: block; font-size: 10px; color: #aeb6c7; margin-top: 4px; }
+.ht-hero-stats i { width: 1px; height: 36px; background: rgba(255, 255, 255, 0.12); }
+
+.ht-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.ht-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.ht-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #d6b676; }
+.ht-head h2 { margin: 8px 0 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 3vw, 38px); font-weight: 400; }
+
+.ht-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.ht-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: #cbd2df; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.ht-filters button:hover { border-color: #d6b676; color: #fff; }
+.ht-filters button.is-active { background: #d6b676; color: #12151a; border-color: #d6b676; }
+
+.ht-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.ht-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.ht-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #8f98ab; }
+
+@media (max-width: 1080px) {
+  .ht-grid { grid-template-columns: 1fr; }
+  .ht-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .ht-page { padding: 0 14px; }
+  .ht-note { display: none; }
+  .ht-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .ht-footer { flex-direction: column; align-items: flex-start; }
+}

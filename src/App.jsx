@@ -10,6 +10,9 @@ import {
 import { useState } from 'react'
 import CafeCategory from './components/CafeCategory.jsx'
 import RestaurantGallery from './components/RestaurantGallery.jsx'
+import BakeryShowcase from './components/BakeryShowcase.jsx'
+import HotelShowcase from './components/HotelShowcase.jsx'
+import FoodDeliveryShowcase from './components/FoodDeliveryShowcase.jsx'
 
 const categories = [
   ['Cafe', Coffee, 'orange'], ['Restaurant', Utensils, 'coral'], ['Bakery', CupSoda, 'pink'],
@@ -74,7 +77,7 @@ function SectionTitle({ title, subtitle, action, href }) { return <div className
 
 function Categories() {
   return <section className="section categories-section" id="categories"><SectionTitle title="Our 20 Website Categories" subtitle="Choose a category and explore beautiful frontend designs" action="View All Categories" href="#categories" />
-    <div className="category-grid">{categories.map(([name, Icon, color], i) => <motion.a href={name === 'Cafe' ? '/cafe' : name === 'Restaurant' ? '/restaurant' : '#work'} className="category-card" key={name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .12 }} variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { delay: (i % 6) * .035, duration: .35 } } }} whileHover={{ y: -4 }}><Icon className={color} size={27} strokeWidth={2.2} /><span>{name}</span></motion.a>)}</div>
+    <div className="category-grid">{categories.map(([name, Icon, color], i) => <motion.a href={name === 'Cafe' ? '/cafe' : name === 'Restaurant' ? '/restaurant' : name === 'Bakery' ? '/bakery' : name === 'Hotel & Resort' ? '/hotel' : name === 'Food Delivery' ? '/food-delivery' : '#work'} className="category-card" key={name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .12 }} variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { delay: (i % 6) * .035, duration: .35 } } }} whileHover={{ y: -4 }}><Icon className={color} size={27} strokeWidth={2.2} /><span>{name}</span></motion.a>)}</div>
   </section>
 }
 
@@ -101,5 +104,9 @@ function Footer() { return <footer className="footer"><div className="footer-mai
 export default function App() {
   if (window.location.pathname.replace(/\/$/, '') === '/cafe') return <CafeCategory />
   if (window.location.pathname.replace(/\/$/, '') === '/restaurant') return <RestaurantGallery />
+  if (window.location.pathname.replace(/\/$/, '') === '/bakery') return <BakeryShowcase />
+  if (window.location.pathname.replace(/\/$/, '') === '/hotel') return <HotelShowcase />
+  if (window.location.pathname.replace(/\/$/, '') === '/food-delivery') return <FoodDeliveryShowcase />
   return <><Navbar/><main><Hero/><Categories/><Featured/><AboutProcess/><CTA/></main><Footer/></>
 }
+

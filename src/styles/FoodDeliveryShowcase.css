@@ -1,0 +1,61 @@
+/* WebStudio Food Delivery Website Design Portfolio Page */
+.fdp-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 85% 0%, #f4e2d5 0%, transparent 40rem), #faf7f3;
+  color: #211914;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.fdp-page * { box-sizing: border-box; }
+.fdp-page :is(a, button):focus-visible { outline: 2px solid #c8553d; outline-offset: 2px; }
+
+.fdp-nav {
+  height: 70px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(33, 25, 20, 0.12);
+}
+.fdp-back, .fdp-footer a { display: inline-flex; align-items: center; gap: 8px; color: #6c594c; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.fdp-back:hover, .fdp-footer a:hover { color: #211914; }
+.fdp-mark { display: inline-flex; align-items: center; gap: 9px; color: #211914; text-decoration: none; font-weight: 800; font-size: 15px; }
+.fdp-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #c8553d, #e07d44); background-clip: text; color: transparent; }
+.fdp-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #c8553d; font-weight: 600; }
+
+.fdp-hero {
+  max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(33, 25, 20, 0.1);
+}
+.fdp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #c8553d; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.fdp-hero h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(46px, 6.2vw, 82px); line-height: 0.98; letter-spacing: -0.035em; margin: 18px 0 16px; }
+.fdp-hero h1 em { color: #c8553d; font-style: italic; font-weight: 400; }
+.fdp-hero-copy p { max-width: 600px; color: #675548; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.fdp-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #fff; border: 1px solid #e4dad0; box-shadow: 0 10px 26px rgba(33, 25, 20, 0.06); }
+.fdp-hero-stats strong { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 28px; line-height: 1; color: #c8553d; }
+.fdp-hero-stats span { display: block; font-size: 10px; color: #786557; margin-top: 4px; }
+.fdp-hero-stats i { width: 1px; height: 36px; background: #e4dad0; }
+
+.fdp-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.fdp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.fdp-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #c8553d; }
+.fdp-head h2 { margin: 8px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(26px, 3vw, 38px); font-weight: 600; }
+
+.fdp-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.fdp-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #ded2c5; background: #fff; color: #5e4b3e; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.fdp-filters button:hover { border-color: #c8553d; color: #211914; }
+.fdp-filters button.is-active { background: #211914; color: #faf7f3; border-color: #211914; }
+
+.fdp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.fdp-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(33, 25, 20, 0.12); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.fdp-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #7a6658; }
+
+@media (max-width: 1080px) {
+  .fdp-grid { grid-template-columns: 1fr; }
+  .fdp-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .fdp-page { padding: 0 14px; }
+  .fdp-note { display: none; }
+  .fdp-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .fdp-footer { flex-direction: column; align-items: flex-start; }
+}

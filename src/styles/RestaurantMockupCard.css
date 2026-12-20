@@ -1,0 +1,406 @@
+/* Desktop Restaurant Website Mockup Cards */
+
+.rmc-card {
+  background: #14131b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.35);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  --r-bg: #171512;
+  --r-surface: #24201a;
+  --r-ink: #f5efdf;
+  --r-muted: #c6bcaa;
+  --r-accent: #c5a66e;
+  --r-accent-ink: #171512;
+  --r-nav-bg: #110f0d;
+  --r-nav-ink: #f5efdf;
+  --r-heading: 'Playfair Display', Georgia, serif;
+  --r-body: 'DM Sans', sans-serif;
+  --r-btn-r: 3px;
+  --r-img-r: 4px;
+}
+
+.rmc-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(197, 166, 110, 0.52);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
+}
+
+.rmc-browser {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rmc-browser:focus-visible {
+  box-shadow: inset 0 0 0 3px #c5a66e;
+}
+
+.rmc-chrome {
+  height: 30px;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  background: #201f27;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rmc-dots { display: flex; gap: 5px; }
+.rmc-dots i { width: 7px; height: 7px; border-radius: 50%; background: #4a4854; }
+.rmc-dots i:first-child { background: #e06d5e; }
+.rmc-dots i:nth-child(2) { background: #e2bd69; }
+.rmc-dots i:nth-child(3) { background: #6dbe82; }
+
+.rmc-url {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #b7b3c2;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rmc-pg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #cfc9db;
+  white-space: nowrap;
+}
+
+/* Complete Miniature Restaurant Website */
+.rmc-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--r-bg);
+  color: var(--r-ink);
+  font-family: var(--r-body);
+  overflow: hidden;
+}
+
+.rmc-nav {
+  height: 36px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--r-nav-bg);
+  color: var(--r-nav-ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--r-nav-ink) 14%, transparent);
+}
+
+.rmc-brand {
+  font-family: var(--r-heading);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+}
+
+.rmc-links {
+  display: flex;
+  gap: 12px;
+  font-size: 7.5px;
+  font-weight: 600;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+.rmc-nav-cta {
+  padding: 4px 10px;
+  border-radius: var(--r-btn-r);
+  background: var(--r-accent);
+  color: var(--r-accent-ink);
+  font-size: 7.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rmc-hero {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 16px;
+  align-items: center;
+  padding: 20px 18px 16px;
+  min-height: 192px;
+}
+
+.rmc-hero-copy small {
+  display: block;
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--r-accent);
+  margin-bottom: 6px;
+}
+
+.rmc-hero-copy strong {
+  font-family: var(--r-heading);
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  display: flex;
+  flex-direction: column;
+}
+
+.rmc-hero-copy p {
+  margin: 8px 0 11px;
+  font-size: 8px;
+  line-height: 1.48;
+  color: var(--r-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rmc-hero-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.rmc-btn-pri, .rmc-btn-sec {
+  font-style: normal;
+  font-size: 7px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--r-btn-r);
+}
+.rmc-btn-pri { background: var(--r-accent); color: var(--r-accent-ink); }
+.rmc-btn-sec { border: 1px solid color-mix(in srgb, var(--r-ink) 32%, transparent); color: var(--r-ink); }
+
+.rmc-hero-visual {
+  position: relative;
+  height: 152px;
+  border-radius: var(--r-img-r);
+  overflow: hidden;
+  background: var(--r-surface);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.rmc-hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rmc-est {
+  position: absolute;
+  left: 7px;
+  bottom: 7px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(12, 10, 9, 0.72);
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 6px;
+  letter-spacing: 0.1em;
+}
+
+.rmc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 8px 18px;
+  background: var(--r-surface);
+  border-top: 1px solid color-mix(in srgb, var(--r-ink) 10%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--r-ink) 10%, transparent);
+}
+
+.rmc-stats > div { display: flex; align-items: baseline; gap: 5px; }
+.rmc-stats b { font-family: var(--r-heading); font-size: 12px; color: var(--r-accent); }
+.rmc-stats span { font-size: 7px; color: var(--r-muted); }
+
+.rmc-band { padding: 11px 18px 10px; background: var(--r-bg); }
+.rmc-band-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.rmc-band-head i { font-style: normal; color: var(--r-accent); }
+
+.rmc-band-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rmc-dish {
+  padding: 5px;
+  border-radius: 5px;
+  background: var(--r-surface);
+  border: 1px solid color-mix(in srgb, var(--r-ink) 10%, transparent);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.rmc-dish-img {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 4px;
+  object-fit: cover;
+  display: block;
+}
+.rmc-dish-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.rmc-dish span { font-size: 6px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--r-accent); }
+.rmc-dish b { font-size: 7.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rmc-dish em { font-style: normal; font-family: 'IBM Plex Mono', monospace; font-size: 7px; color: var(--r-muted); }
+
+.rmc-mini-foot {
+  padding: 6px 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.5px;
+  background: var(--r-nav-bg);
+  color: var(--r-nav-ink);
+  opacity: 0.85;
+  border-top: 1px solid color-mix(in srgb, var(--r-nav-ink) 10%, transparent);
+}
+
+.rmc-hover-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 9, 12, 0.56);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.rmc-browser:hover .rmc-hover-veil,
+.rmc-browser:focus-visible .rmc-hover-veil { opacity: 1; }
+.rmc-hover-veil span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #f8f5ee;
+  color: #161411;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Card Info Panel */
+.rmc-info { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 11px; color: #f6f3fb; }
+.rmc-info-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.rmc-cat-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+.rmc-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: #d6b676; }
+.rmc-cat { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #dcd6e8; }
+.rmc-btag { font-size: 10px; font-weight: 600; color: #9c95a8; }
+.rmc-info h3 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+.rmc-view-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: #d6b676;
+  color: #171410;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s, background 0.18s;
+}
+.rmc-view-btn:hover { background: #e8cc92; transform: translateY(-1px); }
+
+.rmc-desc { margin: 0; font-size: 12.5px; line-height: 1.6; color: #b5aec0; }
+.rmc-bottom { display: flex; flex-direction: column; gap: 9px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, 0.09); }
+.rmc-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 10.5px; color: #9e97aa; }
+.rmc-pages strong { color: #e2dce9; }
+.rmc-pages button { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: #cec7d9; font-size: 10px; cursor: pointer; transition: all 0.16s; }
+.rmc-pages button:hover { background: #d6b676; color: #161410; border-color: #d6b676; }
+.rmc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.rmc-tags span { font-size: 10px; color: #a8a0b5; border: 1px dashed rgba(255, 255, 255, 0.16); padding: 3px 8px; border-radius: 4px; }
+
+/* ============================================================
+   10 Unique Visual Identities Inside the Restaurant Mockups
+   ============================================================ */
+.rmc-theme-fine-dining {
+  --r-bg: #141311; --r-surface: #211e19; --r-ink: #f6efe0; --r-muted: #c2b7a2;
+  --r-accent: #c9a768; --r-accent-ink: #141311; --r-nav-bg: #0f0e0c; --r-btn-r: 0px; --r-img-r: 40% 40% 2px 2px;
+}
+.rmc-theme-fine-dining .rmc-hero-copy strong { font-style: italic; font-weight: 400; }
+
+.rmc-theme-bengali {
+  --r-bg: #f6ecd8; --r-surface: #ead9ba; --r-ink: #4f1726; --r-muted: #764a3e;
+  --r-accent: #9b2c3c; --r-accent-ink: #fff6e8; --r-nav-bg: #4f1726; --r-nav-ink: #f6ecd8;
+  --r-heading: 'Fraunces', Georgia, serif; --r-btn-r: 4px;
+}
+.rmc-theme-bengali .rmc-nav { border-bottom: 2px solid #d49a2a; }
+
+.rmc-theme-modern-indian {
+  --r-bg: #221b18; --r-surface: #302621; --r-ink: #fff3e4; --r-muted: #d1b6a2;
+  --r-accent: #e06a38; --r-accent-ink: #1e1612; --r-nav-bg: #191310; --r-heading: 'Space Grotesk', sans-serif;
+}
+
+.rmc-theme-family {
+  --r-bg: #faf0e4; --r-surface: #f1dfc9; --r-ink: #442f24; --r-muted: #7a6152;
+  --r-accent: #5e7f52; --r-accent-ink: #fffaf4; --r-nav-bg: #fff8f0; --r-nav-ink: #442f24;
+  --r-heading: 'Fraunces', Georgia, serif; --r-btn-r: 999px; --r-img-r: 14px;
+}
+
+.rmc-theme-rooftop {
+  --r-bg: #10192b; --r-surface: #1a2742; --r-ink: #f4efe8; --r-muted: #b7c2d6;
+  --r-accent: #e69d55; --r-accent-ink: #10192b; --r-nav-bg: #0b1220; --r-img-r: 80px 80px 4px 4px;
+}
+
+.rmc-theme-italian {
+  --r-bg: #f4eddc; --r-surface: #e7dec5; --r-ink: #2b3824; --r-muted: #676c55;
+  --r-accent: #b84231; --r-accent-ink: #fff9f2; --r-nav-bg: #2b3824; --r-nav-ink: #f4eddc;
+  --r-heading: 'Cormorant Garamond', Georgia, serif; --r-body: 'Lora', serif;
+}
+.rmc-theme-italian .rmc-hero-copy strong { font-style: italic; font-size: clamp(26px, 2.5vw, 34px); }
+
+.rmc-theme-asian {
+  --r-bg: #1a1615; --r-surface: #27201f; --r-ink: #f8ece0; --r-muted: #c7b5a6;
+  --r-accent: #d94b38; --r-accent-ink: #fff7f2; --r-nav-bg: #120f0e; --r-heading: 'Space Grotesk', sans-serif;
+}
+
+.rmc-theme-seafood {
+  --r-bg: #e5f3f2; --r-surface: #d1e7e6; --r-ink: #123c4e; --r-muted: #4b707f;
+  --r-accent: #148286; --r-accent-ink: #f2fbfb; --r-nav-bg: #123c4e; --r-nav-ink: #e5f3f2;
+  --r-heading: 'Cormorant Garamond', Georgia, serif; --r-img-r: 36px 4px 36px 4px;
+}
+
+.rmc-theme-rustic {
+  --r-bg: #ebe2ce; --r-surface: #ddd1b6; --r-ink: #233b2c; --r-muted: #625646;
+  --r-accent: #7a3342; --r-accent-ink: #fbf4ea; --r-nav-bg: #233b2c; --r-nav-ink: #ebe2ce;
+  --r-heading: 'Lora', Georgia, serif;
+}
+.rmc-theme-rustic .rmc-hero-copy strong { font-style: italic; }
+
+.rmc-theme-contemporary {
+  --r-bg: #161d2e; --r-surface: #212b42; --r-ink: #f2f1f7; --r-muted: #b6bccf;
+  --r-accent: #d18c54; --r-accent-ink: #161d2e; --r-nav-bg: #101624;
+  --r-heading: 'Plus Jakarta Sans', sans-serif; --r-btn-r: 999px;
+}
+
+@media (max-width: 620px) {
+  .rmc-links { display: none; }
+  .rmc-hero { grid-template-columns: 1fr; min-height: 0; }
+  .rmc-hero-visual { height: 135px; }
+  .rmc-band-grid { grid-template-columns: 1fr; }
+  .rmc-info-top { flex-direction: column; }
+  .rmc-view-btn { width: 100%; justify-content: center; }
+}
