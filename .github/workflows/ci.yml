@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# Least-privilege permissions — read-only for all unless explicitly elevated
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Install, audit & build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies (clean install)
+        run: npm ci
+
+      - name: Run security audit
+        # Fail CI if any high or critical vulnerabilities are found across all dependencies
+        run: npm audit --audit-level=high
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify build output exists
+        run: |
+          test -f dist/index.html || (echo "ERROR: dist/index.html not found" && exit 1)
+          echo "Build output verified — dist/index.html present"

@@ -1,3 +1,4 @@
+import { lazy, Suspense, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Bed, BookOpen, BriefcaseBusiness,
@@ -7,21 +8,48 @@ import {
   WandSparkles, X, Youtube, Facebook, Instagram, Github, Linkedin, CupSoda, Dumbbell,
   Building2, ChefHat
 } from 'lucide-react'
-import { useState } from 'react'
-import CafeCategory from './components/CafeCategory.jsx'
-import RestaurantGallery from './components/RestaurantGallery.jsx'
-import BakeryShowcase from './components/BakeryShowcase.jsx'
-import HotelShowcase from './components/HotelShowcase.jsx'
-import FoodDeliveryShowcase from './components/FoodDeliveryShowcase.jsx'
 
+// Category showcases are loaded only when their route is matched.
+// Each becomes a separate JS chunk, keeping the homepage bundle small.
+const CafeCategory       = lazy(() => import('./components/CafeCategory.jsx'))
+const RestaurantGallery  = lazy(() => import('./components/RestaurantGallery.jsx'))
+const BakeryShowcase     = lazy(() => import('./components/BakeryShowcase.jsx'))
+const HotelShowcase      = lazy(() => import('./components/HotelShowcase.jsx'))
+const FoodDeliveryShowcase = lazy(() => import('./components/FoodDeliveryShowcase.jsx'))
+
+// Minimal loading state shown while a category chunk is fetched.
+// Matches the app's dark background so there is no flash.
+function CategoryLoader() {
+  return (
+    <div style={{ minHeight: '100vh', background: '#08090f', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <span style={{ color: '#9238ff', fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>Loading…</span>
+    </div>
+  )
+}
+
+// Categories: [name, Icon, colorClass, route | null]
+// null route = coming soon (no live showcase yet)
 const categories = [
-  ['Cafe', Coffee, 'orange'], ['Restaurant', Utensils, 'coral'], ['Bakery', CupSoda, 'pink'],
-  ['Hotel & Resort', Bed, 'blue'], ['Food Delivery', ShoppingCart, 'orange'], ['Food Shop', ShoppingBag, 'coral'],
-  ['Fashion Store', Shirt, 'cyan'], ['Jewellery Store', Gem, 'violet'], ['Electronics Store', Laptop, 'purple'],
-  ['Furniture Store', Sofa, 'purple'], ['Real Estate', House, 'blue'], ['Interior Design', Lightbulb, 'yellow'],
-  ['Digital Agency', WandSparkles, 'pink'], ['Automobile', CarFront, 'pink'], ['Construction', HardHat, 'yellow'],
-  ['Service Company', Settings, 'blue'], ['School & College', GraduationCap, 'green'], ['Coaching Institute', BookOpen, 'blue'],
-  ['Photography', Camera, 'cyan'], ['Personal Portfolio', UsersRound, 'purple'],
+  ['Cafe', Coffee, 'orange', '/cafe'],
+  ['Restaurant', Utensils, 'coral', '/restaurant'],
+  ['Bakery', CupSoda, 'pink', '/bakery'],
+  ['Hotel & Resort', Bed, 'blue', '/hotel'],
+  ['Food Delivery', ShoppingCart, 'orange', '/food-delivery'],
+  ['Food Shop', ShoppingBag, 'coral', null],
+  ['Fashion Store', Shirt, 'cyan', null],
+  ['Jewellery Store', Gem, 'violet', null],
+  ['Electronics Store', Laptop, 'purple', null],
+  ['Furniture Store', Sofa, 'purple', null],
+  ['Real Estate', House, 'blue', null],
+  ['Interior Design', Lightbulb, 'yellow', null],
+  ['Digital Agency', WandSparkles, 'pink', null],
+  ['Automobile', CarFront, 'pink', null],
+  ['Construction', HardHat, 'yellow', null],
+  ['Service Company', Settings, 'blue', null],
+  ['School & College', GraduationCap, 'green', null],
+  ['Coaching Institute', BookOpen, 'blue', null],
+  ['Photography', Camera, 'cyan', null],
+  ['Personal Portfolio', UsersRound, 'purple', null],
 ]
 
 const featured = [
@@ -76,8 +104,13 @@ function Hero() {
 function SectionTitle({ title, subtitle, action, href }) { return <div className="section-title"><div><h2>{title}</h2><p>{subtitle}</p></div>{action && <a className="outline-button" href={href}>{action}<ArrowRight size={14} /></a>}</div> }
 
 function Categories() {
-  return <section className="section categories-section" id="categories"><SectionTitle title="Our 20 Website Categories" subtitle="Choose a category and explore beautiful frontend designs" action="View All Categories" href="#categories" />
-    <div className="category-grid">{categories.map(([name, Icon, color], i) => <motion.a href={name === 'Cafe' ? '/cafe' : name === 'Restaurant' ? '/restaurant' : name === 'Bakery' ? '/bakery' : name === 'Hotel & Resort' ? '/hotel' : name === 'Food Delivery' ? '/food-delivery' : '#work'} className="category-card" key={name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .12 }} variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { delay: (i % 6) * .035, duration: .35 } } }} whileHover={{ y: -4 }}><Icon className={color} size={27} strokeWidth={2.2} /><span>{name}</span></motion.a>)}</div>
+  return <section className="section categories-section" id="categories"><SectionTitle title="Our 20 Website Categories" subtitle="5 categories live now — more launching soon" action="View All Categories" href="#categories" />
+    <div className="category-grid">{categories.map(([name, Icon, color, route], i) => {
+      const isLive = Boolean(route)
+      return isLive
+        ? <motion.a href={route} className="category-card" key={name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .12 }} variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { delay: (i % 6) * .035, duration: .35 } } }} whileHover={{ y: -4 }}><Icon className={color} size={27} strokeWidth={2.2} /><span>{name}</span></motion.a>
+        : <motion.div className="category-card category-card--soon" key={name} title={`${name} — coming soon`} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .12 }} variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { delay: (i % 6) * .035, duration: .35 } } }}><Icon className={color} size={27} strokeWidth={2.2} /><span>{name}</span><span className="soon-badge">Soon</span></motion.div>
+    })}</div>
   </section>
 }
 
@@ -102,11 +135,11 @@ function CTA() { return <section className="cta" id="contact"><div className="ct
 function Footer() { return <footer className="footer"><div className="footer-main"><Logo small/><nav>{[['Home','#home'],['Categories','#categories'],['About','#about'],['Our Work','#work'],['Contact','#contact']].map(([t,h])=><a href={h} key={t}>{t}</a>)}</nav><div className="socials"><a aria-label="Facebook" href="#contact"><Facebook/></a><a aria-label="Instagram" href="#contact"><Instagram/></a><a aria-label="YouTube" href="#contact"><Youtube/></a><a aria-label="GitHub" href="#contact"><Github/></a><a aria-label="LinkedIn" href="#contact"><Linkedin/></a></div></div><div className="copyright">© 2025 WebStudio. All rights reserved.</div></footer> }
 
 export default function App() {
-  if (window.location.pathname.replace(/\/$/, '') === '/cafe') return <CafeCategory />
-  if (window.location.pathname.replace(/\/$/, '') === '/restaurant') return <RestaurantGallery />
-  if (window.location.pathname.replace(/\/$/, '') === '/bakery') return <BakeryShowcase />
-  if (window.location.pathname.replace(/\/$/, '') === '/hotel') return <HotelShowcase />
-  if (window.location.pathname.replace(/\/$/, '') === '/food-delivery') return <FoodDeliveryShowcase />
+  if (window.location.pathname.replace(/\/$/, '') === '/cafe') return <Suspense fallback={<CategoryLoader />}><CafeCategory /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/restaurant') return <Suspense fallback={<CategoryLoader />}><RestaurantGallery /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/bakery') return <Suspense fallback={<CategoryLoader />}><BakeryShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/hotel') return <Suspense fallback={<CategoryLoader />}><HotelShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/food-delivery') return <Suspense fallback={<CategoryLoader />}><FoodDeliveryShowcase /></Suspense>
   return <><Navbar/><main><Hero/><Categories/><Featured/><AboutProcess/><CTA/></main><Footer/></>
 }
 
