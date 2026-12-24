@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Bed, BookOpen, BriefcaseBusiness,
   Camera, CarFront, Check, ChevronDown, Code2, Coffee, CookingPot, Gem, GraduationCap,
-  HardHat, House, Laptop, Lightbulb, Menu, Monitor, Rocket, Send, Settings, Shirt,
+  HardHat, House, Laptop, Layers, Lightbulb, Menu, Monitor, Rocket, Send, Settings, Shirt,
   ShoppingBag, ShoppingCart, Sofa, Sparkles, Store, Utensils, UsersRound, Video,
   WandSparkles, X, Youtube, Facebook, Instagram, Github, Linkedin, CupSoda, Dumbbell,
   Building2, ChefHat
@@ -16,6 +16,15 @@ const RestaurantGallery  = lazy(() => import('./components/RestaurantGallery.jsx
 const BakeryShowcase     = lazy(() => import('./components/BakeryShowcase.jsx'))
 const HotelShowcase      = lazy(() => import('./components/HotelShowcase.jsx'))
 const FoodDeliveryShowcase = lazy(() => import('./components/FoodDeliveryShowcase.jsx'))
+const FoodShopShowcase     = lazy(() => import('./components/FoodShopShowcase.jsx'))
+const FashionShopShowcase  = lazy(() => import('./components/FashionShopShowcase.jsx'))
+const JewelleryShowcase    = lazy(() => import('./components/JewelleryShowcase.jsx'))
+const ElectronicsShowcase  = lazy(() => import('./components/ElectronicsShowcase.jsx'))
+const FurnitureShowcase    = lazy(() => import('./components/FurnitureShowcase.jsx'))
+const RealEstateShowcase   = lazy(() => import('./components/RealEstateShowcase.jsx'))
+const InteriorDesignShowcase = lazy(() => import('./components/InteriorDesignShowcase.jsx'))
+const DigitalAgencyShowcase  = lazy(() => import('./components/DigitalAgencyShowcase.jsx'))
+const MarbleTilesShowcase    = lazy(() => import('./components/MarbleTilesShowcase.jsx'))
 
 // Minimal loading state shown while a category chunk is fetched.
 // Matches the app's dark background so there is no flash.
@@ -35,14 +44,15 @@ const categories = [
   ['Bakery', CupSoda, 'pink', '/bakery'],
   ['Hotel & Resort', Bed, 'blue', '/hotel'],
   ['Food Delivery', ShoppingCart, 'orange', '/food-delivery'],
-  ['Food Shop', ShoppingBag, 'coral', null],
-  ['Fashion Store', Shirt, 'cyan', null],
-  ['Jewellery Store', Gem, 'violet', null],
-  ['Electronics Store', Laptop, 'purple', null],
-  ['Furniture Store', Sofa, 'purple', null],
-  ['Real Estate', House, 'blue', null],
-  ['Interior Design', Lightbulb, 'yellow', null],
-  ['Digital Agency', WandSparkles, 'pink', null],
+  ['Food Shop', ShoppingBag, 'coral', '/food-shop'],
+  ['Fashion Store', Shirt, 'cyan', '/fashion-shop'],
+  ['Jewellery Store', Gem, 'violet', '/jewellery-store'],
+  ['Electronics Store', Laptop, 'purple', '/electronics-store'],
+  ['Furniture Store', Sofa, 'purple', '/furniture-store'],
+  ['Real Estate', House, 'blue', '/real-estate'],
+  ['Interior Design', Lightbulb, 'yellow', '/interior-design'],
+  ['Digital Agency', WandSparkles, 'pink', '/digital-agency'],
+  ['Marble & Tiles', Layers, 'yellow', '/marble-tiles'],
   ['Automobile', CarFront, 'pink', null],
   ['Construction', HardHat, 'yellow', null],
   ['Service Company', Settings, 'blue', null],
@@ -104,7 +114,7 @@ function Hero() {
 function SectionTitle({ title, subtitle, action, href }) { return <div className="section-title"><div><h2>{title}</h2><p>{subtitle}</p></div>{action && <a className="outline-button" href={href}>{action}<ArrowRight size={14} /></a>}</div> }
 
 function Categories() {
-  return <section className="section categories-section" id="categories"><SectionTitle title="Our 20 Website Categories" subtitle="5 categories live now — more launching soon" action="View All Categories" href="#categories" />
+  return <section className="section categories-section" id="categories"><SectionTitle title="Our 20 Website Categories" subtitle="14 categories live now — more launching soon" action="View All Categories" href="#categories" />
     <div className="category-grid">{categories.map(([name, Icon, color, route], i) => {
       const isLive = Boolean(route)
       return isLive
@@ -140,6 +150,15 @@ export default function App() {
   if (window.location.pathname.replace(/\/$/, '') === '/bakery') return <Suspense fallback={<CategoryLoader />}><BakeryShowcase /></Suspense>
   if (window.location.pathname.replace(/\/$/, '') === '/hotel') return <Suspense fallback={<CategoryLoader />}><HotelShowcase /></Suspense>
   if (window.location.pathname.replace(/\/$/, '') === '/food-delivery') return <Suspense fallback={<CategoryLoader />}><FoodDeliveryShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/food-shop') return <Suspense fallback={<CategoryLoader />}><FoodShopShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/fashion-shop') return <Suspense fallback={<CategoryLoader />}><FashionShopShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/jewellery-store') return <Suspense fallback={<CategoryLoader />}><JewelleryShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/electronics-store') return <Suspense fallback={<CategoryLoader />}><ElectronicsShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/furniture-store') return <Suspense fallback={<CategoryLoader />}><FurnitureShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/real-estate') return <Suspense fallback={<CategoryLoader />}><RealEstateShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/interior-design') return <Suspense fallback={<CategoryLoader />}><InteriorDesignShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/digital-agency') return <Suspense fallback={<CategoryLoader />}><DigitalAgencyShowcase /></Suspense>
+  if (window.location.pathname.replace(/\/$/, '') === '/marble-tiles') return <Suspense fallback={<CategoryLoader />}><MarbleTilesShowcase /></Suspense>
   return <><Navbar/><main><Hero/><Categories/><Featured/><AboutProcess/><CTA/></main><Footer/></>
 }
 

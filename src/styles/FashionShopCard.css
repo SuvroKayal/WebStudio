@@ -1,0 +1,184 @@
+/* Desktop Fashion Shop Website Mockup Cards — 10 Unique Brand Themes & 6 Hero Layouts */
+
+.fhc-card {
+  background: #ffffff;
+  border: 1px solid #e2e0dc;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(18, 18, 22, 0.06);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  --h-bg: #f7f4ef;
+  --h-surface: #ffffff;
+  --h-soft: #ece8e0;
+  --h-ink: #171614;
+  --h-muted: #64605a;
+  --h-accent: #171614;
+  --h-accent-ink: #ffffff;
+  --h-nav-bg: #ffffff;
+  --h-nav-ink: #171614;
+  --h-bar-bg: #171614;
+  --h-bar-ink: #f7f4ef;
+  --h-heading: 'Cormorant Garamond', Georgia, serif;
+  --h-body: 'DM Sans', sans-serif;
+  --h-btn-r: 2px;
+  --h-img-r: 6px;
+}
+
+.fhc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(18, 18, 22, 0.14);
+  border-color: #c2beb5;
+}
+
+.fhc-browser { cursor: pointer; display: flex; flex-direction: column; outline: none; border-bottom: 1px solid #e2e0dc; }
+.fhc-browser:focus-visible { box-shadow: inset 0 0 0 3px var(--h-accent); }
+
+.fhc-chrome {
+  height: 30px; padding: 0 12px; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 8px;
+  background: #f2f1ee; border-bottom: 1px solid #e2e0dc;
+}
+.fhc-dots { display: flex; gap: 5px; }
+.fhc-dots i { width: 7px; height: 7px; border-radius: 50%; background: #cbc8c2; }
+.fhc-dots i:first-child { background: #e07b6d; }
+.fhc-dots i:nth-child(2) { background: #e2be6d; }
+.fhc-dots i:nth-child(3) { background: #77bd86; }
+.fhc-url {
+  justify-self: center; display: inline-flex; align-items: center; gap: 5px; padding: 2px 12px;
+  border-radius: 999px; background: #fff; border: 1px solid #e0ded8; font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; color: #67645e; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.fhc-pg-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 9px; font-weight: 700; color: #5f5c56; white-space: nowrap; }
+
+.fhc-screen { position: relative; display: flex; flex-direction: column; background: var(--h-bg); color: var(--h-ink); font-family: var(--h-body); overflow: hidden; }
+.fhc-promo { height: 19px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; background: var(--h-bar-bg); color: var(--h-bar-ink); font-size: 6px; letter-spacing: 0.05em; }
+.fhc-promo span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fhc-promo b { font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+
+.fhc-nav {
+  height: 36px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--h-nav-bg); color: var(--h-nav-ink); border-bottom: 1px solid color-mix(in srgb, var(--h-nav-ink) 12%, transparent);
+}
+.fhc-brand { display: inline-flex; align-items: center; gap: 5px; font-family: var(--h-heading); font-size: 9.8px; font-weight: 700; letter-spacing: 0.1em; white-space: nowrap; }
+.fhc-brand-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--h-accent); }
+.fhc-links { display: flex; gap: 10px; font-size: 7px; font-weight: 600; opacity: 0.8; white-space: nowrap; }
+.fhc-nav-search { flex: 1; max-width: 185px; display: flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--h-nav-ink) 8%, transparent); font-size: 6.2px; opacity: 0.78; white-space: nowrap; overflow: hidden; }
+.fhc-bag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: var(--h-btn-r); background: var(--h-accent); color: var(--h-accent-ink); font-size: 7px; font-weight: 700; white-space: nowrap; }
+
+/* Shared Hero Typography */
+.fhc-h-copy small { display: block; font-size: 6px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--h-accent); margin-bottom: 5px; }
+.fhc-h-copy strong { font-family: var(--h-heading); font-size: clamp(18px, 2.05vw, 27px); line-height: 0.98; letter-spacing: -0.02em; display: flex; flex-direction: column; }
+.fhc-h-copy p { margin: 6px 0 9px; font-size: 7.3px; line-height: 1.44; color: var(--h-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fhc-h-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.fhc-b-pri, .fhc-b-sec { font-style: normal; font-size: 6.5px; font-weight: 700; padding: 5px 10px; border-radius: var(--h-btn-r); white-space: nowrap; letter-spacing: 0.04em; }
+.fhc-b-pri { background: var(--h-accent); color: var(--h-accent-ink); }
+.fhc-b-sec { border: 1px solid color-mix(in srgb, var(--h-ink) 28%, transparent); color: var(--h-ink); }
+.fhc-b-sec.light { border-color: rgba(255, 255, 255, 0.58); color: #fff; }
+
+/* 1. Editorial Full Bleed */
+.fhc-h-full { position: relative; min-height: 176px; padding: 18px 16px; display: flex; align-items: flex-end; overflow: hidden; }
+.fhc-h-full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.fhc-scrim { position: absolute; inset: 0; background: linear-gradient(95deg, rgba(12, 11, 10, 0.88) 0%, rgba(12, 11, 10, 0.48) 58%, rgba(12, 11, 10, 0.16) 100%); }
+.fhc-h-full .fhc-h-copy { position: relative; z-index: 1; max-width: 72%; color: #fff; }
+.fhc-h-full .fhc-h-copy small { color: #e9c98f; }
+.fhc-h-full .fhc-h-copy p { color: rgba(255, 255, 255, 0.86); }
+
+/* 2. Brutalist Streetwear */
+.fhc-h-brut { padding: 14px 16px 12px; min-height: 176px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.fhc-h-brut .fhc-h-copy strong { text-transform: uppercase; font-size: clamp(20px, 2.2vw, 29px); line-height: 0.92; }
+.fhc-brut-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.fhc-brut-row p { margin: 0; max-width: 68%; }
+.fhc-brut-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 64px; }
+.fhc-brut-strip img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 3px; display: block; }
+
+/* 3. Minimal Arch */
+.fhc-h-arch-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 14px; align-items: center; padding: 14px 16px 12px; min-height: 176px; }
+.fhc-arch-frame { position: relative; height: 146px; border-radius: 80px 80px 4px 4px; overflow: hidden; background: var(--h-soft); }
+.fhc-arch-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.fhc-arch-frame span { position: absolute; right: 7px; bottom: 7px; padding: 2px 6px; border-radius: 999px; background: rgba(16, 15, 14, 0.78); color: #fff; font-family: 'IBM Plex Mono', monospace; font-size: 6px; }
+
+/* 4. Asymmetric Drop */
+.fhc-h-asym { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 12px; align-items: center; padding: 14px 16px 12px; min-height: 176px; }
+.fhc-asym-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 6px; height: 146px; }
+.fhc-asym-a, .fhc-asym-b { overflow: hidden; border-radius: var(--h-img-r); }
+.fhc-asym-a img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.fhc-asym-b { display: grid; grid-template-rows: 1fr 1fr; gap: 6px; }
+.fhc-asym-b img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: var(--h-img-r); display: block; }
+
+/* 5. Marketplace Grid */
+.fhc-h-mkt { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 12px; align-items: center; padding: 14px 16px 12px; min-height: 176px; }
+.fhc-mkt-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0 9px; }
+.fhc-mkt-chips span { font-size: 5.8px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--h-soft); }
+.fhc-mkt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 142px; }
+.fhc-mkt-card { position: relative; border-radius: var(--h-img-r); overflow: hidden; }
+.fhc-mkt-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.fhc-mkt-card span { position: absolute; left: 5px; bottom: 5px; padding: 2px 5px; border-radius: 4px; background: rgba(14, 14, 18, 0.78); color: #fff; font-size: 5.8px; font-weight: 700; }
+
+/* 6. Split Look */
+.fhc-h-split { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 14px; align-items: center; padding: 14px 16px 12px; min-height: 176px; }
+.fhc-split-img { position: relative; height: 146px; border-radius: var(--h-img-r); overflow: hidden; background: var(--h-soft); }
+.fhc-split-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.fhc-split-img em { position: absolute; left: 7px; top: 7px; font-style: normal; padding: 2px 6px; border-radius: 4px; background: var(--h-accent); color: var(--h-accent-ink); font-size: 5.8px; font-weight: 700; }
+
+/* Product Rack Preview */
+.fhc-rack { padding: 10px 14px; background: var(--h-surface); border-top: 1px solid color-mix(in srgb, var(--h-ink) 10%, transparent); }
+.fhc-rack-head { display: flex; justify-content: space-between; font-size: 6.8px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 7px; }
+.fhc-rack-head i { font-style: normal; color: var(--h-accent); }
+.fhc-rack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.fhc-item { display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 6px; background: var(--h-bg); border: 1px solid color-mix(in srgb, var(--h-ink) 10%, transparent); min-width: 0; }
+.fhc-item-img { position: relative; width: 38px; height: 46px; flex: none; border-radius: 4px; overflow: hidden; }
+.fhc-item-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
+.fhc-item-img span { position: absolute; left: 0; top: 0; padding: 1px 3px; background: var(--h-accent); color: var(--h-accent-ink); font-size: 4.6px; font-weight: 800; }
+.fhc-item-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fhc-item-meta b { font-size: 6.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fhc-swatches { display: flex; gap: 3px; }
+.fhc-swatches i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.22); }
+.fhc-price-line { display: flex; align-items: baseline; gap: 4px; }
+.fhc-price-line em { font-style: normal; font-family: 'IBM Plex Mono', monospace; font-size: 6.6px; font-weight: 700; color: var(--h-accent); }
+.fhc-price-line s { font-family: 'IBM Plex Mono', monospace; font-size: 5.5px; color: var(--h-muted); opacity: 0.72; }
+
+.fhc-mini-foot { padding: 6px 14px; display: flex; justify-content: space-between; font-size: 6px; background: var(--h-bar-bg); color: var(--h-bar-ink); opacity: 0.92; }
+
+.fhc-hover-veil { position: absolute; inset: 0; background: rgba(15, 14, 16, 0.56); backdrop-filter: blur(2px); display: grid; place-items: center; opacity: 0; transition: opacity 0.22s ease; }
+.fhc-browser:hover .fhc-hover-veil, .fhc-browser:focus-visible .fhc-hover-veil { opacity: 1; }
+.fhc-hover-veil span { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; background: #fff; color: #161517; font-size: 12px; font-weight: 700; }
+
+/* Card Details Below Mockup */
+.fhc-info { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 11px; color: #1b1a1c; }
+.fhc-info-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.fhc-cat-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+.fhc-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: #171614; }
+.fhc-cat { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #efeee9; color: #3d3a36; }
+.fhc-btag { font-size: 10px; font-weight: 600; color: #78746e; }
+.fhc-info h3 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.fhc-view-btn { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 999px; border: 0; background: #171614; color: #f8f7f3; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.18s, transform 0.18s; }
+.fhc-view-btn:hover { background: #8c2d38; transform: translateY(-1px); }
+.fhc-desc { margin: 0; font-size: 12.5px; line-height: 1.6; color: #5f5b55; }
+.fhc-bottom { display: flex; flex-direction: column; gap: 9px; padding-top: 11px; border-top: 1px solid #eae8e2; }
+.fhc-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 10.5px; color: #6c6862; }
+.fhc-pages strong { color: #171614; }
+.fhc-pages button { padding: 3px 9px; border-radius: 999px; border: 1px solid #dfddd6; background: #faf9f6; color: #47443f; font-size: 10px; cursor: pointer; transition: all 0.16s; }
+.fhc-pages button:hover { background: #171614; color: #fff; border-color: #171614; }
+.fhc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.fhc-tags span { font-size: 10px; color: #6e6a64; border: 1px dashed #d3d0c8; padding: 3px 8px; border-radius: 4px; }
+
+/* 10 Distinct Fashion Brand Palettes */
+.fhc-theme-luxury { --h-bg: #121011; --h-surface: #1b181a; --h-soft: #262224; --h-ink: #f7f1e7; --h-muted: #bfb4a4; --h-accent: #d4b276; --h-accent-ink: #121011; --h-nav-bg: #0c0b0b; --h-nav-ink: #f7f1e7; --h-bar-bg: #221d1a; --h-bar-ink: #e8cfa0; --h-heading: 'Cormorant Garamond', Georgia, serif; --h-btn-r: 0px; }
+.fhc-theme-streetwear { --h-bg: #141416; --h-surface: #1f1f24; --h-soft: #2a2a32; --h-ink: #f7f7f8; --h-muted: #a9abb3; --h-accent: #ff4f28; --h-accent-ink: #ffffff; --h-nav-bg: #0c0c0e; --h-nav-ink: #f7f7f8; --h-bar-bg: #ff4f28; --h-bar-ink: #ffffff; --h-heading: 'Space Grotesk', sans-serif; --h-btn-r: 2px; }
+.fhc-theme-minimal { --h-bg: #f6f4ef; --h-surface: #ffffff; --h-soft: #eae6dc; --h-ink: #22201d; --h-muted: #6b655c; --h-accent: #22201d; --h-accent-ink: #f6f4ef; --h-nav-bg: #faf9f6; --h-nav-ink: #22201d; --h-bar-bg: #e7e2d7; --h-bar-ink: #22201d; --h-heading: 'Cormorant Garamond', Georgia, serif; --h-btn-r: 0px; }
+.fhc-theme-menswear { --h-bg: #eef1f5; --h-surface: #ffffff; --h-soft: #dde3ec; --h-ink: #172334; --h-muted: #526072; --h-accent: #1d3557; --h-accent-ink: #ffffff; --h-nav-bg: #172334; --h-nav-ink: #f4f6f9; --h-bar-bg: #0f1824; --h-bar-ink: #dbe3ef; --h-heading: 'Lora', Georgia, serif; --h-btn-r: 3px; }
+.fhc-theme-womenswear { --h-bg: #fdf5f6; --h-surface: #ffffff; --h-soft: #f5e2e6; --h-ink: #381e26; --h-muted: #765560; --h-accent: #a6415c; --h-accent-ink: #ffffff; --h-nav-bg: #ffffff; --h-nav-ink: #381e26; --h-bar-bg: #381e26; --h-bar-ink: #fceef1; --h-heading: 'Playfair Display', Georgia, serif; --h-btn-r: 999px; }
+.fhc-theme-sneakers { --h-bg: #f3f4f6; --h-surface: #ffffff; --h-soft: #e4e7eb; --h-ink: #121417; --h-muted: #555c66; --h-accent: #0f52ba; --h-accent-ink: #ffffff; --h-nav-bg: #121417; --h-nav-ink: #f3f4f6; --h-bar-bg: #0f52ba; --h-bar-ink: #ffffff; --h-heading: 'Space Grotesk', sans-serif; --h-btn-r: 4px; }
+.fhc-theme-ethnic { --h-bg: #fcf4e8; --h-surface: #fffaf2; --h-soft: #f2e1c6; --h-ink: #3e1918; --h-muted: #724e48; --h-accent: #8c232d; --h-accent-ink: #fff8ee; --h-nav-bg: #3e1918; --h-nav-ink: #fcf4e8; --h-bar-bg: #c6913d; --h-bar-ink: #29130f; --h-heading: 'Playfair Display', Georgia, serif; --h-btn-r: 3px; }
+.fhc-theme-sportswear { --h-bg: #0f161a; --h-surface: #182329; --h-soft: #213139; --h-ink: #f2f7f9; --h-muted: #9eb3bc; --h-accent: #22d3ee; --h-accent-ink: #0f161a; --h-nav-bg: #0a0f12; --h-nav-ink: #f2f7f9; --h-bar-bg: #142b33; --h-bar-ink: #7ae5f5; --h-heading: 'Outfit', sans-serif; --h-btn-r: 999px; }
+.fhc-theme-kids { --h-bg: #fff8ec; --h-surface: #ffffff; --h-soft: #ffedd2; --h-ink: #2c2638; --h-muted: #685f78; --h-accent: #e76f51; --h-accent-ink: #ffffff; --h-nav-bg: #ffffff; --h-nav-ink: #2c2638; --h-bar-bg: #2a9d8f; --h-bar-ink: #ffffff; --h-heading: 'Plus Jakarta Sans', sans-serif; --h-btn-r: 999px; }
+.fhc-theme-marketplace { --h-bg: #f6f7f9; --h-surface: #ffffff; --h-soft: #e8ebf0; --h-ink: #181a20; --h-muted: #596070; --h-accent: #6d28d9; --h-accent-ink: #ffffff; --h-nav-bg: #181a20; --h-nav-ink: #f6f7f9; --h-bar-bg: #6d28d9; --h-bar-ink: #ffffff; --h-heading: 'Plus Jakarta Sans', sans-serif; --h-btn-r: 6px; }
+
+@media (max-width: 640px) {
+  .fhc-links, .fhc-nav-search { display: none; }
+  .fhc-h-arch-grid, .fhc-h-asym, .fhc-h-mkt, .fhc-h-split { grid-template-columns: 1fr; }
+  .fhc-rack-grid { grid-template-columns: 1fr 1fr; }
+  .fhc-rack-grid .fhc-item:last-child { display: none; }
+  .fhc-info-top { flex-direction: column; }
+}

@@ -1,0 +1,180 @@
+/* Desktop Furniture Store Website Mockup Cards — 10 Unique Interior Themes & 6 Hero Layouts */
+
+.fnc-card {
+  background: #ffffff;
+  border: 1px solid #e3ded5;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(28, 22, 16, 0.06);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  --n-bg: #f6f2eb;
+  --n-surface: #ffffff;
+  --n-soft: #eae3d8;
+  --n-ink: #241e18;
+  --n-muted: #695e52;
+  --n-accent: #8b5a34;
+  --n-accent-ink: #ffffff;
+  --n-nav-bg: #241e18;
+  --n-nav-ink: #f6f2eb;
+  --n-bar-bg: #3a3026;
+  --n-bar-ink: #f1e6d5;
+  --n-heading: 'Fraunces', Georgia, serif;
+  --n-body: 'DM Sans', sans-serif;
+  --n-btn-r: 4px;
+  --n-img-r: 8px;
+}
+
+.fnc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(28, 22, 16, 0.14);
+  border-color: #c7bba9;
+}
+
+.fnc-browser { cursor: pointer; display: flex; flex-direction: column; outline: none; border-bottom: 1px solid #e3ded5; }
+.fnc-browser:focus-visible { box-shadow: inset 0 0 0 3px var(--n-accent); }
+
+.fnc-chrome {
+  height: 30px; padding: 0 12px; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 8px;
+  background: #f1eee8; border-bottom: 1px solid #e2dcd2;
+}
+.fnc-dots { display: flex; gap: 5px; }
+.fnc-dots i { width: 7px; height: 7px; border-radius: 50%; background: #cac3b8; }
+.fnc-dots i:first-child { background: #e07b6d; }
+.fnc-dots i:nth-child(2) { background: #e2be6d; }
+.fnc-dots i:nth-child(3) { background: #77bd86; }
+.fnc-url {
+  justify-self: center; display: inline-flex; align-items: center; gap: 5px; padding: 2px 12px;
+  border-radius: 999px; background: #fff; border: 1px solid #e0dad0; font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; color: #676056; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.fnc-pg-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 9px; font-weight: 700; color: #5c544a; white-space: nowrap; }
+
+.fnc-screen { position: relative; display: flex; flex-direction: column; background: var(--n-bg); color: var(--n-ink); font-family: var(--n-body); overflow: hidden; }
+.fnc-promo { height: 19px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; background: var(--n-bar-bg); color: var(--n-bar-ink); font-size: 6px; letter-spacing: 0.04em; }
+.fnc-promo span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fnc-promo b { font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+
+.fnc-nav {
+  height: 36px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--n-nav-bg); color: var(--n-nav-ink); border-bottom: 1px solid color-mix(in srgb, var(--n-nav-ink) 12%, transparent);
+}
+.fnc-brand { display: inline-flex; align-items: center; gap: 6px; font-family: var(--n-heading); font-size: 9.8px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+.fnc-mark { width: 8px; height: 8px; border-radius: 2px; background: var(--n-accent); display: inline-block; }
+.fnc-links { display: flex; gap: 10px; font-size: 6.9px; font-weight: 600; opacity: 0.82; white-space: nowrap; }
+.fnc-nav-search { flex: 1; max-width: 185px; display: flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--n-nav-ink) 10%, transparent); font-size: 6.2px; opacity: 0.8; white-space: nowrap; overflow: hidden; }
+.fnc-cart { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: var(--n-btn-r); background: var(--n-accent); color: var(--n-accent-ink); font-size: 6.8px; font-weight: 700; white-space: nowrap; }
+
+.fnc-h-copy small { display: block; font-size: 5.9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--n-accent); margin-bottom: 5px; }
+.fnc-h-copy strong { font-family: var(--n-heading); font-size: clamp(18px, 2vw, 26px); line-height: 1.0; letter-spacing: -0.02em; display: flex; flex-direction: column; }
+.fnc-h-copy p { margin: 6px 0 9px; font-size: 7.3px; line-height: 1.44; color: var(--n-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fnc-h-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.fnc-b-pri, .fnc-b-sec { font-style: normal; font-size: 6.5px; font-weight: 700; padding: 5px 10px; border-radius: var(--n-btn-r); white-space: nowrap; }
+.fnc-b-pri { background: var(--n-accent); color: var(--n-accent-ink); }
+.fnc-b-sec { border: 1px solid color-mix(in srgb, var(--n-ink) 28%, transparent); color: var(--n-ink); }
+.fnc-b-sec.light { border-color: rgba(255, 255, 255, 0.56); color: #fff; }
+
+/* 1. Room Full-Bleed */
+.fnc-h-full { position: relative; min-height: 176px; padding: 18px 16px; display: flex; align-items: flex-end; overflow: hidden; }
+.fnc-h-full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fnc-scrim { position: absolute; inset: 0; background: linear-gradient(95deg, rgba(16, 13, 10, 0.88) 0%, rgba(16, 13, 10, 0.5) 58%, rgba(16, 13, 10, 0.14) 100%); }
+.fnc-h-full .fnc-h-copy { position: relative; z-index: 1; max-width: 72%; color: #fff; }
+.fnc-h-full .fnc-h-copy small { color: #e8cfa0; }
+.fnc-h-full .fnc-h-copy p { color: rgba(255, 255, 255, 0.88); }
+
+/* 2. Arch Editorial */
+.fnc-h-arch { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 14px; align-items: center; padding: 14px 16px 12px; min-height: 176px; }
+.fnc-arch-frame { position: relative; height: 144px; border-radius: 76px 76px 4px 4px; overflow: hidden; background: var(--n-soft); }
+.fnc-arch-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fnc-arch-frame span { position: absolute; left: 8px; right: 8px; bottom: 7px; text-align: center; padding: 2px 6px; border-radius: 999px; background: rgba(16, 14, 12, 0.78); color: #fff; font-family: 'IBM Plex Mono', monospace; font-size: 5.5px; }
+
+/* 3. Timber Strip */
+.fnc-h-strip { padding: 14px 16px 12px; min-height: 176px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.fnc-strip-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 5px; }
+.fnc-strip-row p { margin: 0; max-width: 68%; }
+.fnc-strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 64px; }
+.fnc-strip-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; display: block; }
+
+/* 4. Living Mosaic */
+.fnc-h-mosaic { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 12px; align-items: center; padding: 14px 16px 12px; min-height: 176px; }
+.fnc-mos-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; grid-template-rows: 1fr 1fr; gap: 6px; height: 144px; }
+.fnc-mos-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--n-img-r); display: block; }
+.fnc-mos-grid .m-a { grid-row: 1 / 3; }
+
+/* 5. Room Hub */
+.fnc-h-hub { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 12px; align-items: center; padding: 14px 16px 12px; min-height: 176px; }
+.fnc-hub-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0 9px; }
+.fnc-hub-chips span { font-size: 5.8px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--n-soft); }
+.fnc-hub-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 140px; }
+.fnc-hub-tile { position: relative; border-radius: var(--n-img-r); overflow: hidden; }
+.fnc-hub-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fnc-hub-tile span { position: absolute; left: 5px; bottom: 5px; padding: 2px 5px; border-radius: 4px; background: rgba(16, 14, 12, 0.8); color: #fff; font-size: 5.6px; font-weight: 700; }
+
+/* 6. Split */
+.fnc-h-split { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 14px; align-items: center; padding: 14px 16px 12px; min-height: 176px; }
+.fnc-split-img { position: relative; height: 144px; border-radius: var(--n-img-r); overflow: hidden; background: var(--n-soft); }
+.fnc-split-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fnc-split-img em { position: absolute; left: 7px; top: 7px; font-style: normal; padding: 2px 6px; border-radius: 4px; background: var(--n-accent); color: var(--n-accent-ink); font-size: 5.6px; font-weight: 700; }
+
+/* Product Rack */
+.fnc-rack { padding: 10px 14px; background: var(--n-surface); border-top: 1px solid color-mix(in srgb, var(--n-ink) 10%, transparent); }
+.fnc-rack-head { display: flex; justify-content: space-between; font-size: 6.8px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 7px; }
+.fnc-rack-head i { font-style: normal; color: var(--n-accent); }
+.fnc-rack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.fnc-item { display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 6px; background: var(--n-bg); border: 1px solid color-mix(in srgb, var(--n-ink) 10%, transparent); min-width: 0; }
+.fnc-item-img { position: relative; width: 38px; height: 38px; flex: none; border-radius: 5px; overflow: hidden; }
+.fnc-item-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fnc-item-img span { position: absolute; left: 0; top: 0; padding: 1px 3px; background: var(--n-accent); color: var(--n-accent-ink); font-size: 4.6px; font-weight: 800; }
+.fnc-item-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fnc-item-meta b { font-size: 6.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fnc-swatches { display: flex; gap: 3px; }
+.fnc-swatches i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.22); }
+.fnc-price-row { display: flex; align-items: baseline; gap: 4px; }
+.fnc-price-row em { font-style: normal; font-family: 'IBM Plex Mono', monospace; font-size: 6.5px; font-weight: 700; color: var(--n-accent); }
+.fnc-price-row s { font-family: 'IBM Plex Mono', monospace; font-size: 5.3px; color: var(--n-muted); opacity: 0.72; }
+
+.fnc-mini-foot { padding: 6px 14px; display: flex; justify-content: space-between; font-size: 6px; background: var(--n-bar-bg); color: var(--n-bar-ink); opacity: 0.92; }
+
+.fnc-hover-veil { position: absolute; inset: 0; background: rgba(20, 16, 12, 0.56); backdrop-filter: blur(2px); display: grid; place-items: center; opacity: 0; transition: opacity 0.22s ease; }
+.fnc-browser:hover .fnc-hover-veil, .fnc-browser:focus-visible .fnc-hover-veil { opacity: 1; }
+.fnc-hover-veil span { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; background: #fff; color: #1c1712; font-size: 12px; font-weight: 700; }
+
+/* Card Details Below Mockup */
+.fnc-info { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 11px; color: #241e18; }
+.fnc-info-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.fnc-cat-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+.fnc-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: #8b5a34; }
+.fnc-cat { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #f2ece3; color: #6c4627; }
+.fnc-btag { font-size: 10px; font-weight: 600; color: #756b5e; }
+.fnc-info h3 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.fnc-view-btn { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 999px; border: 0; background: #241e18; color: #f6f2eb; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.18s, transform 0.18s; }
+.fnc-view-btn:hover { background: #8b5a34; transform: translateY(-1px); }
+.fnc-desc { margin: 0; font-size: 12.5px; line-height: 1.6; color: #61574b; }
+.fnc-bottom { display: flex; flex-direction: column; gap: 9px; padding-top: 11px; border-top: 1px solid #ece6dc; }
+.fnc-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 10.5px; color: #6e6458; }
+.fnc-pages strong { color: #241e18; }
+.fnc-pages button { padding: 3px 9px; border-radius: 999px; border: 1px solid #dfd7c9; background: #faf7f2; color: #4d4339; font-size: 10px; cursor: pointer; transition: all 0.16s; }
+.fnc-pages button:hover { background: #241e18; color: #fff; border-color: #241e18; }
+.fnc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.fnc-tags span { font-size: 10px; color: #70665a; border: 1px dashed #d4cab9; padding: 3px 8px; border-radius: 4px; }
+
+/* 10 Distinct Furniture Brand Palettes */
+.fnc-theme-luxury { --n-bg: #171411; --n-surface: #221d19; --n-soft: #2c2621; --n-ink: #f6efe3; --n-muted: #c6b9a6; --n-accent: #c9a15d; --n-accent-ink: #171411; --n-nav-bg: #110e0c; --n-nav-ink: #f6efe3; --n-bar-bg: #26201a; --n-bar-ink: #e8cfa0; --n-heading: 'Cormorant Garamond', Georgia, serif; --n-btn-r: 0px; }
+.fnc-theme-scandi { --n-bg: #f6f4ef; --n-surface: #ffffff; --n-soft: #eae6dd; --n-ink: #272522; --n-muted: #6c675e; --n-accent: #6e7b6a; --n-nav-bg: #faf9f6; --n-nav-ink: #272522; --n-bar-bg: #e7e2d7; --n-bar-ink: #272522; --n-heading: 'DM Sans', sans-serif; --n-btn-r: 999px; }
+.fnc-theme-living { --n-bg: #f9f3eb; --n-surface: #ffffff; --n-soft: #efe5d8; --n-ink: #2c2119; --n-muted: #6f5e50; --n-accent: #a65734; --n-nav-bg: #2c2119; --n-nav-ink: #f9f3eb; --n-bar-bg: #8a4425; --n-bar-ink: #fff4eb; --n-heading: 'Fraunces', Georgia, serif; --n-btn-r: 6px; }
+.fnc-theme-bedroom { --n-bg: #f2f4f7; --n-surface: #ffffff; --n-soft: #e3e7ee; --n-ink: #1c2430; --n-muted: #566376; --n-accent: #4c6482; --n-nav-bg: #ffffff; --n-nav-ink: #1c2430; --n-bar-bg: #1c2430; --n-bar-ink: #e7ecf3; --n-heading: 'Lora', Georgia, serif; --n-btn-r: 8px; }
+.fnc-theme-office { --n-bg: #f0f2f4; --n-surface: #ffffff; --n-soft: #e0e4e9; --n-ink: #151b22; --n-muted: #515c69; --n-accent: #0f766e; --n-nav-bg: #151b22; --n-nav-ink: #f0f2f4; --n-bar-bg: #0f766e; --n-bar-ink: #ecfdf5; --n-heading: 'Space Grotesk', sans-serif; --n-btn-r: 4px; }
+.fnc-theme-wood { --n-bg: #f5ede1; --n-surface: #fffaf3; --n-soft: #e8dac6; --n-ink: #342114; --n-muted: #6d523e; --n-accent: #7f4421; --n-nav-bg: #342114; --n-nav-ink: #f5ede1; --n-bar-bg: #5c3116; --n-bar-ink: #f6e7d3; --n-heading: 'Lora', Georgia, serif; --n-btn-r: 3px; }
+.fnc-theme-outdoor { --n-bg: #f2f6f0; --n-surface: #ffffff; --n-soft: #e0e9dc; --n-ink: #1f2e20; --n-muted: #4f6350; --n-accent: #3d6b43; --n-nav-bg: #1f2e20; --n-nav-ink: #f2f6f0; --n-bar-bg: #3d6b43; --n-bar-ink: #f0f7ee; --n-heading: 'Fraunces', Georgia, serif; --n-btn-r: 999px; }
+.fnc-theme-kids { --n-bg: #fff8ed; --n-surface: #ffffff; --n-soft: #ffedd2; --n-ink: #2c2735; --n-muted: #6a6178; --n-accent: #e07a5f; --n-nav-bg: #ffffff; --n-nav-ink: #2c2735; --n-bar-bg: #3d8580; --n-bar-ink: #ffffff; --n-heading: 'Plus Jakarta Sans', sans-serif; --n-btn-r: 999px; }
+.fnc-theme-industrial { --n-bg: #1b1d20; --n-surface: #24272b; --n-soft: #2e3237; --n-ink: #f0ece4; --n-muted: #aba498; --n-accent: #c87b44; --n-accent-ink: #1b1d20; --n-nav-bg: #121416; --n-nav-ink: #f0ece4; --n-bar-bg: #2a241f; --n-bar-ink: #e8bd95; --n-heading: 'Space Grotesk', sans-serif; --n-btn-r: 2px; }
+.fnc-theme-marketplace { --n-bg: #f5f4f6; --n-surface: #ffffff; --n-soft: #e8e6ec; --n-ink: #1e1c24; --n-muted: #5d5866; --n-accent: #6b4e3d; --n-nav-bg: #1e1c24; --n-nav-ink: #f5f4f6; --n-bar-bg: #6b4e3d; --n-bar-ink: #faf5f0; --n-heading: 'Plus Jakarta Sans', sans-serif; --n-btn-r: 6px; }
+
+@media (max-width: 640px) {
+  .fnc-links, .fnc-nav-search { display: none; }
+  .fnc-h-arch, .fnc-h-mosaic, .fnc-h-hub, .fnc-h-split { grid-template-columns: 1fr; }
+  .fnc-rack-grid { grid-template-columns: 1fr 1fr; }
+  .fnc-rack-grid .fnc-item:last-child { display: none; }
+  .fnc-info-top { flex-direction: column; }
+}

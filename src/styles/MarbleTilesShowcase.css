@@ -1,0 +1,55 @@
+/* WebStudio Marble & Tiles Shop Website Portfolio Page */
+.mtp-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 85% 0%, #e4dfd8 0%, transparent 44rem), #f6f5f2;
+  color: #1c1b1a;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.mtp-page * { box-sizing: border-box; }
+.mtp-page :is(a, button):focus-visible { outline: 2px solid #7c6244; outline-offset: 2px; }
+
+.mtp-nav { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(28, 27, 26, 0.11); }
+.mtp-back, .mtp-footer a { display: inline-flex; align-items: center; gap: 8px; color: #5b5751; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.mtp-back:hover, .mtp-footer a:hover { color: #1c1b1a; }
+.mtp-mark { display: inline-flex; align-items: center; gap: 9px; color: #1c1b1a; text-decoration: none; font-weight: 800; font-size: 15px; }
+.mtp-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #1c1b1a, #7c6244); background-clip: text; color: transparent; }
+.mtp-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #7c6244; font-weight: 600; }
+
+.mtp-hero { max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(28, 27, 26, 0.1); }
+.mtp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #7c6244; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.mtp-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(44px, 6vw, 78px); line-height: 0.99; letter-spacing: -0.03em; margin: 18px 0 16px; }
+.mtp-hero h1 em { color: #7c6244; font-style: italic; font-weight: 500; }
+.mtp-hero-copy p { max-width: 640px; color: #56524b; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.mtp-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #fff; border: 1px solid #dfdbd4; box-shadow: 0 10px 28px rgba(28, 27, 26, 0.06); }
+.mtp-hero-stats strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 28px; line-height: 1; color: #7c6244; }
+.mtp-hero-stats span { display: block; font-size: 10px; color: #67625b; margin-top: 4px; }
+.mtp-hero-stats i { width: 1px; height: 36px; background: #dfdbd4; }
+
+.mtp-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.mtp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.mtp-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #7c6244; }
+.mtp-head h2 { margin: 8px 0 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(25px, 3vw, 36px); font-weight: 600; }
+
+.mtp-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.mtp-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #d4cfc7; background: #fff; color: #46423c; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.mtp-filters button:hover { border-color: #7c6244; color: #1c1b1a; }
+.mtp-filters button.is-active { background: #1c1b1a; color: #f6f5f2; border-color: #1c1b1a; }
+
+.mtp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.mtp-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(28, 27, 26, 0.11); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.mtp-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #67625b; }
+
+@media (max-width: 1080px) {
+  .mtp-grid { grid-template-columns: 1fr; }
+  .mtp-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .mtp-page { padding: 0 14px; }
+  .mtp-note { display: none; }
+  .mtp-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .mtp-footer { flex-direction: column; align-items: flex-start; }
+}

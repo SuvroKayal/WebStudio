@@ -1,0 +1,196 @@
+/* Desktop Food Shop Website Mockup Cards — 10 Distinct E-Commerce Themes & 6 Hero Layouts */
+
+.fsc-card {
+  background: #ffffff;
+  border: 1px solid #e2dfd8;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(22, 26, 23, 0.06);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  --s-bg: #f8f6f1;
+  --s-surface: #ffffff;
+  --s-soft: #eeebe2;
+  --s-ink: #1e221d;
+  --s-muted: #5c6359;
+  --s-accent: #2d5a3d;
+  --s-accent-ink: #ffffff;
+  --s-nav-bg: #ffffff;
+  --s-nav-ink: #1e221d;
+  --s-bar-bg: #1e221d;
+  --s-bar-ink: #f8f6f1;
+  --s-heading: 'Fraunces', Georgia, serif;
+  --s-body: 'DM Sans', sans-serif;
+  --s-btn-r: 6px;
+  --s-img-r: 10px;
+}
+
+.fsc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(22, 26, 23, 0.13);
+  border-color: #c5c0b4;
+}
+
+.fsc-browser { cursor: pointer; display: flex; flex-direction: column; outline: none; border-bottom: 1px solid #e2dfd8; }
+.fsc-browser:focus-visible { box-shadow: inset 0 0 0 3px var(--s-accent); }
+
+.fsc-chrome {
+  height: 30px; padding: 0 12px; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 8px;
+  background: #f1efe9; border-bottom: 1px solid #e1ddd4;
+}
+.fsc-dots { display: flex; gap: 5px; }
+.fsc-dots i { width: 7px; height: 7px; border-radius: 50%; background: #ccc6bc; }
+.fsc-dots i:first-child { background: #e07b6d; }
+.fsc-dots i:nth-child(2) { background: #e2be6d; }
+.fsc-dots i:nth-child(3) { background: #77bd86; }
+.fsc-url {
+  justify-self: center; display: inline-flex; align-items: center; gap: 5px; padding: 2px 12px;
+  border-radius: 999px; background: #fff; border: 1px solid #dfdacf; font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; color: #676359; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.fsc-pg-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 9px; font-weight: 700; color: #5f5a50; white-space: nowrap; }
+
+.fsc-screen { position: relative; display: flex; flex-direction: column; background: var(--s-bg); color: var(--s-ink); font-family: var(--s-body); overflow: hidden; }
+
+.fsc-topbar {
+  height: 20px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+  background: var(--s-bar-bg); color: var(--s-bar-ink); font-size: 6px; letter-spacing: 0.04em;
+}
+.fsc-topbar span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fsc-topbar b { font-family: 'IBM Plex Mono', monospace; opacity: 0.9; white-space: nowrap; }
+
+.fsc-nav {
+  height: 36px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--s-nav-bg); color: var(--s-nav-ink); border-bottom: 1px solid color-mix(in srgb, var(--s-nav-ink) 12%, transparent);
+}
+.fsc-brand { display: inline-flex; align-items: center; gap: 5px; font-family: var(--s-heading); font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
+.fsc-logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--s-accent); display: inline-block; }
+.fsc-links { display: flex; gap: 10px; font-size: 7px; font-weight: 600; opacity: 0.8; white-space: nowrap; }
+.fsc-nav-search {
+  flex: 1; max-width: 190px; display: flex; align-items: center; gap: 5px; padding: 4px 9px;
+  border-radius: 999px; background: color-mix(in srgb, var(--s-nav-ink) 8%, transparent);
+  font-size: 6.4px; opacity: 0.78; white-space: nowrap; overflow: hidden;
+}
+.fsc-nav-cart {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: var(--s-btn-r);
+  background: var(--s-accent); color: var(--s-accent-ink); font-size: 7px; font-weight: 700; white-space: nowrap;
+}
+
+/* Shared Hero Typography */
+.fsc-h-copy small { display: block; font-size: 6.2px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--s-accent); margin-bottom: 5px; }
+.fsc-h-copy strong { font-family: var(--s-heading); font-size: clamp(18px, 2vw, 26px); line-height: 1.02; letter-spacing: -0.02em; display: flex; flex-direction: column; }
+.fsc-h-copy p { margin: 6px 0 9px; font-size: 7.4px; line-height: 1.44; color: var(--s-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fsc-h-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.fsc-b-pri, .fsc-b-sec { font-style: normal; font-size: 6.6px; font-weight: 700; padding: 5px 9px; border-radius: var(--s-btn-r); white-space: nowrap; }
+.fsc-b-pri { background: var(--s-accent); color: var(--s-accent-ink); }
+.fsc-b-sec { border: 1px solid color-mix(in srgb, var(--s-ink) 28%, transparent); color: var(--s-ink); }
+.fsc-b-sec.light { border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+
+/* 1. Editorial Arch Hero */
+.fsc-h-editorial { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; align-items: center; padding: 15px 16px 12px; min-height: 168px; }
+.fsc-h-arch { position: relative; height: 138px; border-radius: 70px 70px 8px 8px; overflow: hidden; background: var(--s-soft); }
+.fsc-h-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fsc-h-arch span { position: absolute; right: 7px; bottom: 7px; padding: 2px 6px; border-radius: 999px; background: rgba(15, 15, 14, 0.78); color: #fff; font-size: 5.8px; font-family: 'IBM Plex Mono', monospace; }
+
+/* 2. Fresh Produce Trio Hero */
+.fsc-h-fresh { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 12px; align-items: center; padding: 15px 16px 12px; min-height: 168px; }
+.fsc-h-trio { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; height: 138px; }
+.fsc-trio-tile { position: relative; border-radius: var(--s-img-r); overflow: hidden; background: var(--s-soft); }
+.fsc-trio-tile.t-0 { grid-row: 1 / 3; }
+.fsc-trio-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fsc-trio-tile em { position: absolute; left: 5px; bottom: 5px; font-style: normal; padding: 2px 5px; border-radius: 4px; background: rgba(15, 15, 14, 0.78); color: #fff; font-size: 5.8px; font-family: 'IBM Plex Mono', monospace; }
+
+/* 3. Full-Bleed Butcher / Seafood Hero */
+.fsc-h-full { position: relative; min-height: 168px; padding: 16px; display: flex; align-items: flex-end; overflow: hidden; }
+.fsc-h-full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fsc-h-scrim { position: absolute; inset: 0; background: linear-gradient(95deg, rgba(12, 14, 18, 0.9) 0%, rgba(12, 14, 18, 0.54) 58%, rgba(12, 14, 18, 0.22) 100%); }
+.fsc-h-full .fsc-h-copy { position: relative; z-index: 1; max-width: 72%; color: #fff; }
+.fsc-h-full .fsc-h-copy small { color: #f6b274; }
+.fsc-h-full .fsc-h-copy p { color: rgba(255, 255, 255, 0.85); }
+
+/* 4. Bazaar Band Hero */
+.fsc-h-bazaar { padding: 14px 16px 12px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.fsc-h-bazaar-top { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; align-items: end; }
+.fsc-h-bazaar-side p { margin: 0 0 6px; font-size: 7px; color: var(--s-muted); line-height: 1.4; }
+.fsc-h-bazaar-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fsc-bz-card { position: relative; height: 60px; border-radius: 6px; overflow: hidden; }
+.fsc-bz-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fsc-bz-card span { position: absolute; left: 5px; bottom: 5px; padding: 2px 6px; border-radius: 4px; background: rgba(18, 12, 8, 0.78); color: #fff; font-size: 5.8px; font-weight: 700; }
+
+/* 5. Market Categories Hero */
+.fsc-h-market { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 14px; align-items: center; padding: 15px 16px 12px; min-height: 168px; }
+.fsc-h-cats { display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0 9px; }
+.fsc-h-cats span { font-size: 6px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--s-soft); border: 1px solid color-mix(in srgb, var(--s-ink) 12%, transparent); }
+.fsc-h-market-img { position: relative; height: 138px; border-radius: var(--s-img-r); overflow: hidden; background: var(--s-soft); }
+.fsc-h-market-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fsc-mkt-badge { position: absolute; top: 7px; right: 7px; display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px; border-radius: 999px; background: var(--s-accent); color: var(--s-accent-ink); font-size: 5.8px; font-weight: 700; }
+
+/* 6. Dual Shelf Hero */
+.fsc-h-shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; padding: 15px 16px 12px; min-height: 168px; }
+.fsc-h-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 138px; }
+.fsc-h-dual img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--s-img-r); display: block; }
+
+/* Product Shelf Preview Band */
+.fsc-shelf { padding: 10px 14px 10px; background: var(--s-surface); border-top: 1px solid color-mix(in srgb, var(--s-ink) 10%, transparent); }
+.fsc-shelf-head { display: flex; justify-content: space-between; font-size: 7px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 7px; }
+.fsc-shelf-head i { font-style: normal; color: var(--s-accent); }
+.fsc-shelf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.fsc-prod { display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 7px; background: var(--s-bg); border: 1px solid color-mix(in srgb, var(--s-ink) 10%, transparent); min-width: 0; }
+.fsc-prod-thumb { position: relative; width: 38px; height: 38px; flex: none; border-radius: 5px; overflow: hidden; }
+.fsc-prod-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fsc-off { position: absolute; left: 0; top: 0; padding: 1px 3px; background: var(--s-accent); color: var(--s-accent-ink); font-size: 4.5px; font-weight: 800; }
+.fsc-prod-meta { display: flex; flex-direction: column; min-width: 0; }
+.fsc-prod-meta b { font-size: 6.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fsc-prod-meta small { font-size: 5.5px; color: var(--s-muted); }
+.fsc-price-row { display: flex; align-items: baseline; gap: 4px; }
+.fsc-price-row em { font-style: normal; font-family: 'IBM Plex Mono', monospace; font-size: 6.7px; font-weight: 700; color: var(--s-accent); }
+.fsc-price-row s { font-family: 'IBM Plex Mono', monospace; font-size: 5.5px; color: var(--s-muted); opacity: 0.72; }
+
+.fsc-mini-foot {
+  padding: 6px 14px; display: flex; justify-content: space-between; font-size: 6.2px;
+  background: var(--s-bar-bg); color: var(--s-bar-ink); opacity: 0.92;
+}
+
+.fsc-hover-veil { position: absolute; inset: 0; background: rgba(16, 20, 17, 0.56); backdrop-filter: blur(2px); display: grid; place-items: center; opacity: 0; transition: opacity 0.22s ease; }
+.fsc-browser:hover .fsc-hover-veil, .fsc-browser:focus-visible .fsc-hover-veil { opacity: 1; }
+.fsc-hover-veil span { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; background: #fff; color: #191a18; font-size: 12px; font-weight: 700; }
+
+/* Card Details Below Mockup */
+.fsc-info { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 11px; color: #1e221d; }
+.fsc-info-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.fsc-cat-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+.fsc-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: #2d5a3d; }
+.fsc-cat { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #edf1ec; color: #2d5a3d; }
+.fsc-btag { font-size: 10px; font-weight: 600; color: #747870; }
+.fsc-info h3 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.fsc-view-btn { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 999px; border: 0; background: #1e221d; color: #f8f6f1; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.18s, transform 0.18s; }
+.fsc-view-btn:hover { background: #2d5a3d; transform: translateY(-1px); }
+.fsc-desc { margin: 0; font-size: 12.5px; line-height: 1.6; color: #5c6359; }
+.fsc-bottom { display: flex; flex-direction: column; gap: 9px; padding-top: 11px; border-top: 1px solid #e9e6de; }
+.fsc-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 10.5px; color: #676c64; }
+.fsc-pages strong { color: #1e221d; }
+.fsc-pages button { padding: 3px 9px; border-radius: 999px; border: 1px solid #dedad0; background: #f9f8f4; color: #474d44; font-size: 10px; cursor: pointer; transition: all 0.16s; }
+.fsc-pages button:hover { background: #1e221d; color: #fff; border-color: #1e221d; }
+.fsc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.fsc-tags span { font-size: 10px; color: #6c7169; border: 1px dashed #d3cfc5; padding: 3px 8px; border-radius: 4px; }
+
+/* 10 Distinct Food Shop Website Identities */
+.fsc-theme-luxury-grocery { --s-bg: #f6f2ea; --s-surface: #fffdf9; --s-soft: #eae3d5; --s-ink: #1b241d; --s-muted: #5a6157; --s-accent: #1d4a35; --s-nav-bg: #1b241d; --s-nav-ink: #f6f2ea; --s-bar-bg: #a37b3b; --s-bar-ink: #fffaf0; --s-heading: 'Cormorant Garamond', Georgia, serif; --s-btn-r: 2px; }
+.fsc-theme-organic { --s-bg: #f3f6ee; --s-surface: #fbfdf8; --s-soft: #e2e9d8; --s-ink: #273422; --s-muted: #55644e; --s-accent: #4f7736; --s-nav-bg: #fbfdf8; --s-nav-ink: #273422; --s-bar-bg: #273422; --s-bar-ink: #eef4e7; --s-heading: 'Fraunces', Georgia, serif; --s-btn-r: 999px; }
+.fsc-theme-produce { --s-bg: #fffaf2; --s-surface: #ffffff; --s-soft: #ffedd6; --s-ink: #2b2116; --s-muted: #6f5b46; --s-accent: #e15a24; --s-nav-bg: #ffffff; --s-nav-ink: #2b2116; --s-bar-bg: #217a45; --s-bar-ink: #ffffff; --s-heading: 'Plus Jakarta Sans', sans-serif; --s-btn-r: 999px; }
+.fsc-theme-meat-fish { --s-bg: #14171c; --s-surface: #1d222a; --s-soft: #262d37; --s-ink: #f1f3f5; --s-muted: #a6adb7; --s-accent: #cf4e3f; --s-nav-bg: #0f1216; --s-nav-ink: #f1f3f5; --s-bar-bg: #232933; --s-bar-ink: #f1f3f5; --s-heading: 'Space Grotesk', sans-serif; --s-btn-r: 3px; }
+.fsc-theme-dairy { --s-bg: #fcf9f2; --s-surface: #ffffff; --s-soft: #efe7d6; --s-ink: #20314a; --s-muted: #58677c; --s-accent: #2c5f9e; --s-nav-bg: #ffffff; --s-nav-ink: #20314a; --s-bar-bg: #20314a; --s-bar-ink: #f7f3e8; --s-heading: 'Lora', Georgia, serif; --s-btn-r: 8px; }
+.fsc-theme-dryfruits { --s-bg: #fbf4ea; --s-surface: #fffaf3; --s-soft: #efe1cd; --s-ink: #381e18; --s-muted: #6e4f46; --s-accent: #8f3b26; --s-nav-bg: #381e18; --s-nav-ink: #fbf4ea; --s-bar-bg: #c6913d; --s-bar-ink: #23140e; --s-heading: 'Playfair Display', Georgia, serif; --s-btn-r: 4px; }
+.fsc-theme-spices { --s-bg: #fdf4e5; --s-surface: #fffaf0; --s-soft: #f2dfc0; --s-ink: #3b1e10; --s-muted: #6f4e37; --s-accent: #c15818; --s-nav-bg: #3b1e10; --s-nav-ink: #fdf4e5; --s-bar-bg: #8a2c14; --s-bar-ink: #fff4df; --s-heading: 'Lora', Georgia, serif; --s-btn-r: 4px; }
+.fsc-theme-frozen { --s-bg: #f0f6fa; --s-surface: #ffffff; --s-soft: #dceaf5; --s-ink: #112a40; --s-muted: #4b6880; --s-accent: #0d74a8; --s-nav-bg: #112a40; --s-nav-ink: #f0f6fa; --s-bar-bg: #0d74a8; --s-bar-ink: #ffffff; --s-heading: 'Outfit', sans-serif; --s-btn-r: 8px; }
+.fsc-theme-healthy { --s-bg: #f2f8f5; --s-surface: #ffffff; --s-soft: #dcece5; --s-ink: #15332b; --s-muted: #496b61; --s-accent: #147a66; --s-nav-bg: #ffffff; --s-nav-ink: #15332b; --s-bar-bg: #15332b; --s-bar-ink: #ecf7f2; --s-heading: 'Outfit', sans-serif; --s-btn-r: 999px; }
+.fsc-theme-supermarket { --s-bg: #f5f6f8; --s-surface: #ffffff; --s-soft: #e6ebf2; --s-ink: #162338; --s-muted: #526177; --s-accent: #1d4ed8; --s-nav-bg: #162338; --s-nav-ink: #f5f6f8; --s-bar-bg: #0f766e; --s-bar-ink: #ffffff; --s-heading: 'Plus Jakarta Sans', sans-serif; --s-btn-r: 6px; }
+
+@media (max-width: 640px) {
+  .fsc-links, .fsc-nav-search { display: none; }
+  .fsc-h-editorial, .fsc-h-fresh, .fsc-h-market, .fsc-h-shelf, .fsc-h-bazaar-top { grid-template-columns: 1fr; }
+  .fsc-shelf-grid { grid-template-columns: 1fr 1fr; }
+  .fsc-shelf-grid .fsc-prod:last-child { display: none; }
+  .fsc-info-top { flex-direction: column; }
+}

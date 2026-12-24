@@ -1,0 +1,61 @@
+/* WebStudio Electronics Store Website Design Portfolio Page */
+.elp-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 85% 0%, #dde6f8 0%, transparent 42rem), #f5f7fb;
+  color: #121926;
+  padding: 0 clamp(18px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.elp-page * { box-sizing: border-box; }
+.elp-page :is(a, button):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+.elp-nav {
+  height: 70px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(18, 25, 38, 0.12);
+}
+.elp-back, .elp-footer a { display: inline-flex; align-items: center; gap: 8px; color: #525f75; text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.18s; }
+.elp-back:hover, .elp-footer a:hover { color: #121926; }
+.elp-mark { display: inline-flex; align-items: center; gap: 9px; color: #121926; text-decoration: none; font-weight: 800; font-size: 15px; }
+.elp-mark span { font-size: 24px; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #121926, #2563eb); background-clip: text; color: transparent; }
+.elp-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #2563eb; font-weight: 600; }
+
+.elp-hero {
+  max-width: 1400px; margin: 0 auto; padding: 66px 0 54px; display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(18, 25, 38, 0.1);
+}
+.elp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #2563eb; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.elp-hero h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(46px, 6.2vw, 80px); line-height: 0.96; letter-spacing: -0.04em; margin: 18px 0 16px; }
+.elp-hero h1 em { color: #2563eb; font-style: normal; }
+.elp-hero-copy p { max-width: 620px; color: #525f75; font-size: 15px; line-height: 1.72; margin: 0; }
+
+.elp-hero-stats { flex: none; display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 14px; background: #fff; border: 1px solid #dfe4ec; box-shadow: 0 10px 26px rgba(18, 25, 38, 0.06); }
+.elp-hero-stats strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1; color: #2563eb; }
+.elp-hero-stats span { display: block; font-size: 10px; color: #5f6c80; margin-top: 4px; }
+.elp-hero-stats i { width: 1px; height: 36px; background: #dfe4ec; }
+
+.elp-collection { max-width: 1400px; margin: 0 auto; padding: 46px 0 78px; }
+.elp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.elp-head > div > span { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #2563eb; }
+.elp-head h2 { margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 3vw, 38px); font-weight: 700; letter-spacing: -0.025em; }
+
+.elp-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.elp-filters button { padding: 9px 15px; border-radius: 999px; border: 1px solid #d4dce8; background: #fff; color: #404c60; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.elp-filters button:hover { border-color: #2563eb; color: #121926; }
+.elp-filters button.is-active { background: #121926; color: #f5f7fb; border-color: #121926; }
+
+.elp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+
+.elp-footer { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(18, 25, 38, 0.12); padding: 24px 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.elp-footer span { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #626e82; }
+
+@media (max-width: 1080px) {
+  .elp-grid { grid-template-columns: 1fr; }
+  .elp-hero { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+}
+@media (max-width: 620px) {
+  .elp-page { padding: 0 14px; }
+  .elp-note { display: none; }
+  .elp-hero-stats { width: 100%; justify-content: space-between; padding: 14px 16px; }
+  .elp-footer { flex-direction: column; align-items: flex-start; }
+}
